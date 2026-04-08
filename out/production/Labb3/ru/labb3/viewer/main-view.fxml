@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane fx:controller="ru.labb3.viewer.ui.MainController"
+            xmlns="http://javafx.com/javafx/8.0.171"
+            xmlns:fx="http://javafx.com/fxml/1"
+            stylesheets="@app.css">
+    <top>
+        <VBox spacing="12" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets top="16" right="16" bottom="12" left="16"/>
+            </padding>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button text="Открыть папку" onAction="#chooseFolder" styleClass="accent-button"/>
+                <Label text="Папка:" styleClass="caption-label"/>
+                <Label fx:id="folderLabel" text="-" styleClass="path-label"/>
+                <HBox HBox.hgrow="ALWAYS"/>
+                <Label text="Фильтр:" styleClass="caption-label"/>
+                <ComboBox fx:id="filterComboBox" prefWidth="150"/>
+                <Label text="Переход:" styleClass="caption-label"/>
+                <ComboBox fx:id="transitionComboBox" prefWidth="180"/>
+                <CheckBox fx:id="loopDelayCheckBox" text="Медленный режим"/>
+            </HBox>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button fx:id="firstButton" text="«" onAction="#showFirst" prefWidth="54"/>
+                <Button fx:id="previousButton" text="&lt;" onAction="#showPrevious" prefWidth="54"/>
+                <Button fx:id="nextButton" text="&gt;" onAction="#showNext" prefWidth="54"/>
+                <Button fx:id="lastButton" text="»" onAction="#showLast" prefWidth="54"/>
+                <Button fx:id="autoPlayButton" text="Автопросмотр" onAction="#toggleAutoPlay" styleClass="accent-button"/>
+                <Separator orientation="VERTICAL"/>
+                <Label fx:id="counterLabel" text="0 из 0" styleClass="counter-label"/>
+                <Label fx:id="statusLabel" text="Готово" styleClass="status-label"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <HBox spacing="16" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets top="0" right="16" bottom="16" left="16"/>
+            </padding>
+
+            <StackPane styleClass="image-frame" HBox.hgrow="ALWAYS">
+                <ImageView fx:id="imageView" fitWidth="760" fitHeight="560" pickOnBounds="true" preserveRatio="true"/>
+            </StackPane>
+
+            <VBox spacing="10" prefWidth="310">
+                <Label text="Информация о файле" styleClass="panel-title"/>
+                <TextArea fx:id="fileInfoArea" editable="false" wrapText="true" prefRowCount="18" VBox.vgrow="ALWAYS"/>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>
