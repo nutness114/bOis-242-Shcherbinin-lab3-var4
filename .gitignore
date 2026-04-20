@@ -1,0 +1,7 @@
+.gigaide/
+.idea/workspace.xml
+out/
+target/
+
+src/main/resources/sample-images/*.exe
+src/main/resources/sample-images/scoped_dir*/
